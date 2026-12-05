@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EscapeNet</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090e19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #26334b;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #65d9ff;
+}
+
+header span {
+  color: #9aa9bd;
+}
+
+main {
+  max-width: 650px;
+  margin: 45px auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+.subtitle {
+  color: #9aa9bd;
+  line-height: 1.6;
+}
+
+.room {
+  background: #141e30;
+  border: 1px solid #2a3c58;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.tag {
+  color: #65d9ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.timer {
+  font-size: 27px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.puzzle {
+  display: none;
+}
+
+.puzzle.active {
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 15px 0;
+  background: #090e19;
+  color: white;
+  border: 1px solid #425675;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+button {
+  background: #168fc4;
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 5px 3px 5px 0;
+}
+
+button:hover {
+  background: #0876a8;
+}
+
+.secondary {
+  background: #293951;
+}
+
+.feedback {
+  min-height: 25px;
+  color: #65d9ff;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #66758b;
+  padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ESCAPENET</div>
+  <span>THINK. SOLVE. ESCAPE.</span>
+</header>
+
+<main>
+
+  <div class="tag">YOUR NEXT CHALLENGE</div>
+
+  <h1>Can you escape?</h1>
+
+  <p class="subtitle">
+    You are trapped inside an old clockmaker's study.
+    Three puzzles stand between you and freedom.
+    You have 15 minutes.
+  </p>
+
+  <div class="room">
+
+    <div class="tag">THE CLOCKMAKER'S STUDY</div>
+
+    <div class="timer" id="timer">15:00</div>
+
+    <p id="progress">Puzzle 1 of 3</p>
+
+    <div class="puzzle active" id="p1">
+      <h2>The mysterious shadow</h2>
+
+      <p>
+        I follow you everywhere in the light.
+        I disappear in complete darkness.
+        I have no voice and no body.
+        What am I?
+      </p>
+
+      <input id="a1" placeholder="Enter your answer">
+
+      <button onclick="check(1)">Unlock</button>
+      <button class="secondary" onclick="hint(1)">Hint</button>
+    </div>
+
+    <div class="puzzle" id="p2">
+      <h2>The clockmaker's equation</h2>
+
+      <p>
+        Solve this equation:
+        <br><br>
+        3 × 4 + 2 = ?
+      </p>
+
+      <input id="a2" placeholder="Enter your answer">
+
+      <button onclick="check(2)">Unlock</button>
+      <button class="secondary" onclick="hint(2)">Hint</button>
+    </div>
+
+    <div class="puzzle" id="p3">
+      <h2>The final safe</h2>
+
+      <p>
+        The safe needs a four-digit code.
+        <br><br>
+        First digit: sides of a triangle.<br>
+        Second digit: wheels on a bicycle.<br>
+        Third digit: legs on a chair.<br>
+        Fourth digit: corners of a square.
+      </p>
+
+      <input id="a3" placeholder="Enter the 4 digit code">
+
+      <button onclick="check(3)">Unlock safe</button>
+      <button class="secondary" onclick="hint(3)">Hint</button>
+    </div>
+
+    <div id="feedback" class="feedback"></div>
+
+    <div id="success" style="display:none">
+      <h2 style="color:#65d9ff">YOU ESCAPED!</h2>
+      <p>You solved all three puzzles. Congratulations!</p>
+      <button onclick="restart()">Play again</button>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  ESCAPENET © 2026 · EVERY SECOND COUNTS
+</footer>
+
+<script>
+let current = 1;
+let seconds = 900;
+let finished = false;
+
+const answers = {
+  1: "shadow",
+  2: "14",
+  3: "3244"
+};
+
+const hints = {
+  1: "It copies your movements.",
+  2: "Multiplication comes before addition.",
+  3: "Count the sides, wheels, legs and corners."
+};
+
+function check(level) {
+  if (finished || level !== current) return;
+
+  const answer = document
+    .getElementById("a" + level)
+    .value.trim().toLowerCase();
+
+  if (answer === answers[level]) {
+
+    document.getElementById("feedback").textContent =
+      "Correct! Lock unlocked.";
+
+    if (level === 3) {
+      finished = true;
+
+      document.getElementById("success").style.display = "block";
+      document.getElementById("p3").style.display = "none";
+      document.getElementById("progress").textContent = "Completed!";
+
+      return;
+    }
+
+    document.getElementById("p" + level)
+      .classList.remove("active");
+
+    current++;
+
+    document.getElementById("p" + current)
+      .classList.add("active");
+
+    document.getElementById("progress").textContent =
+      "Puzzle " + current + " of 3";
+
+    document.getElementById("feedback").textContent = "";
+
+  } else {
+
+    document.getElementById("feedback").textContent =
+      "Incorrect. Try again!";
+
+  }
+}
+
+function hint(level) {
+  document.getElementById("feedback").textContent =
+    hints[level];
+}
+
+function restart() {
+  current = 1;
+  seconds = 900;
+  finished = false;
+
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById("p" + i)
+      .classList.toggle("active", i === 1);
+
+    document.getElementById("p" + i).style.display = "";
+    document.getElementById("a" + i).value = "";
+  }
+
+  document.getElementById("success").style.display = "none";
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("progress").textContent = "Puzzle 1 of 3";
+
+  updateTimer();
+}
+
+function updateTimer() {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+
+  document.getElementById("timer").textContent =
+    String(mins).padStart(2, "0") + ":" +
+    String(secs).padStart(2, "0");
+}
+
+setInterval(() => {
+  if (finished || seconds <= 0) return;
+
+  seconds--;
+  updateTimer();
+
+  if (seconds === 0) {
+    document.getElementById("feedback").textContent =
+      "Time is up! Restart to try again.";
+
+    finished = true;
+  }
+}, 1000);
+
+</script>
+
+</body>
+  </html>
+      
