@@ -3,309 +3,470 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EscapeNet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EscapeNet | Enter the Unknown</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  background: #090e19;
-  color: white;
-  font-family: Arial, sans-serif;
+  margin:0;
+  background:#080817;
+  color:#f5f3ff;
+  font-family:Arial,sans-serif;
 }
 
 header {
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #26334b;
+  padding:22px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #29234d;
+  background:#0d0b20;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #65d9ff;
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:#b79aff;
 }
 
-header span {
-  color: #9aa9bd;
+.logo span { color:#43e8ff; }
+
+.status {
+  color:#43e8ff;
+  font-size:11px;
+  letter-spacing:2px;
 }
 
 main {
-  max-width: 650px;
-  margin: 45px auto;
-  padding: 20px;
+  max-width:750px;
+  margin:45px auto;
+  padding:18px;
 }
 
-h1 {
-  font-size: 36px;
-}
-
-.subtitle {
-  color: #9aa9bd;
-  line-height: 1.6;
-}
-
-.room {
-  background: #141e30;
-  border: 1px solid #2a3c58;
-  border-radius: 16px;
-  padding: 25px;
-  margin-top: 25px;
+.hero {
+  text-align:center;
+  padding:25px 10px;
 }
 
 .tag {
-  color: #65d9ff;
-  font-size: 12px;
-  letter-spacing: 2px;
+  color:#43e8ff;
+  letter-spacing:4px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+h1 {
+  font-size:clamp(38px,9vw,65px);
+  margin:18px 0;
+  background:linear-gradient(90deg,#c59aff,#43e8ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.subtitle {
+  color:#a9a3c5;
+  line-height:1.7;
+  max-width:480px;
+  margin:auto;
+}
+
+.room {
+  margin-top:35px;
+  padding:25px;
+  border:1px solid #5941a0;
+  border-radius:20px;
+  background:linear-gradient(145deg,#191333,#10172e);
+  box-shadow:0 0 35px #773dff22;
+}
+
+.room-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.difficulty {
+  background:#3a245e;
+  color:#d5b9ff;
+  padding:8px 12px;
+  border-radius:20px;
+  font-size:11px;
 }
 
 .timer {
-  font-size: 27px;
-  font-weight: bold;
-  margin: 15px 0;
+  color:#43e8ff;
+  font-size:24px;
+  font-weight:bold;
+  font-variant-numeric:tabular-nums;
+}
+
+.progress-bg {
+  height:7px;
+  background:#292343;
+  border-radius:20px;
+  margin:20px 0;
+  overflow:hidden;
+}
+
+.progress {
+  height:100%;
+  width:33.33%;
+  background:linear-gradient(90deg,#a855f7,#43e8ff);
+  transition:width .4s;
 }
 
 .puzzle {
-  display: none;
+  display:none;
+  animation:appear .4s ease;
 }
 
-.puzzle.active {
-  display: block;
+.puzzle.active { display:block; }
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(12px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.puzzle h2 {
+  font-size:26px;
+  color:#d6c5ff;
+}
+
+.description {
+  color:#b6b0d1;
+  line-height:1.7;
+}
+
+.challenge {
+  background:#0b0c20;
+  border:1px solid #40356e;
+  border-radius:14px;
+  padding:20px;
+  margin:20px 0;
+  text-align:center;
+}
+
+.big-code {
+  font-size:34px;
+  font-weight:bold;
+  letter-spacing:9px;
+  color:#43e8ff;
+  margin:15px 0;
 }
 
 input {
-  width: 100%;
-  padding: 15px;
-  margin: 15px 0;
-  background: #090e19;
-  color: white;
-  border: 1px solid #425675;
-  border-radius: 8px;
-  font-size: 18px;
+  width:100%;
+  padding:16px;
+  background:#09091a;
+  border:1px solid #6250a0;
+  border-radius:10px;
+  color:white;
+  font-size:18px;
+  margin:12px 0;
+  outline:none;
+}
+
+input:focus {
+  border-color:#43e8ff;
+  box-shadow:0 0 12px #43e8ff33;
 }
 
 button {
-  background: #168fc4;
-  color: white;
-  border: none;
-  padding: 14px 20px;
-  border-radius: 8px;
-  font-size: 15px;
-  cursor: pointer;
-  margin: 5px 3px 5px 0;
+  padding:14px 20px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(90deg,#853cff,#436dff);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+  margin:5px 3px 5px 0;
 }
 
-button:hover {
-  background: #0876a8;
-}
+button:active { transform:scale(.97); }
 
-.secondary {
-  background: #293951;
-}
+.hint-btn { background:#30254e; }
 
 .feedback {
-  min-height: 25px;
-  color: #65d9ff;
-  margin-top: 12px;
+  min-height:25px;
+  margin-top:14px;
+  color:#43e8ff;
+  line-height:1.5;
+}
+
+.stats {
+  display:flex;
+  justify-content:space-around;
+  margin-top:25px;
+  padding-top:20px;
+  border-top:1px solid #393057;
+  text-align:center;
+}
+
+.stat-number {
+  display:block;
+  color:#43e8ff;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.stat-label {
+  color:#9b94b7;
+  font-size:11px;
+  margin-top:5px;
+}
+
+.success {
+  display:none;
+  text-align:center;
+  padding:30px 5px;
+}
+
+.success h2 {
+  color:#55f5bc;
+  font-size:32px;
 }
 
 footer {
-  text-align: center;
-  color: #66758b;
-  padding: 30px;
+  text-align:center;
+  padding:35px;
+  color:#716b91;
+  font-size:12px;
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">ESCAPENET</div>
-  <span>THINK. SOLVE. ESCAPE.</span>
+  <div class="logo">ESCAPE<span>NET</span></div>
+  <div class="status">● SYSTEM ONLINE</div>
 </header>
 
 <main>
 
-  <div class="tag">YOUR NEXT CHALLENGE</div>
-
-  <h1>Can you escape?</h1>
-
+<section class="hero">
+  <div class="tag">THE WORLD OF MYSTERIES</div>
+  <h1>ENTER THE UNKNOWN.</h1>
   <p class="subtitle">
-    You are trapped inside an old clockmaker's study.
-    Three puzzles stand between you and freedom.
-    You have 15 minutes.
+    Three challenges. One escape.
+    Your intelligence is your only weapon.
+    Can you beat the clock?
   </p>
+</section>
 
-  <div class="room">
+<section class="room">
 
-    <div class="tag">THE CLOCKMAKER'S STUDY</div>
-
-    <div class="timer" id="timer">15:00</div>
-
-    <p id="progress">Puzzle 1 of 3</p>
-
-    <div class="puzzle active" id="p1">
-      <h2>The mysterious shadow</h2>
-
-      <p>
-        I follow you everywhere in the light.
-        I disappear in complete darkness.
-        I have no voice and no body.
-        What am I?
-      </p>
-
-      <input id="a1" placeholder="Enter your answer">
-
-      <button onclick="check(1)">Unlock</button>
-      <button class="secondary" onclick="hint(1)">Hint</button>
-    </div>
-
-    <div class="puzzle" id="p2">
-      <h2>The clockmaker's equation</h2>
-
-      <p>
-        Solve this equation:
-        <br><br>
-        3 × 4 + 2 = ?
-      </p>
-
-      <input id="a2" placeholder="Enter your answer">
-
-      <button onclick="check(2)">Unlock</button>
-      <button class="secondary" onclick="hint(2)">Hint</button>
-    </div>
-
-    <div class="puzzle" id="p3">
-      <h2>The final safe</h2>
-
-      <p>
-        The safe needs a four-digit code.
-        <br><br>
-        First digit: sides of a triangle.<br>
-        Second digit: wheels on a bicycle.<br>
-        Third digit: legs on a chair.<br>
-        Fourth digit: corners of a square.
-      </p>
-
-      <input id="a3" placeholder="Enter the 4 digit code">
-
-      <button onclick="check(3)">Unlock safe</button>
-      <button class="secondary" onclick="hint(3)">Hint</button>
-    </div>
-
-    <div id="feedback" class="feedback"></div>
-
-    <div id="success" style="display:none">
-      <h2 style="color:#65d9ff">YOU ESCAPED!</h2>
-      <p>You solved all three puzzles. Congratulations!</p>
-      <button onclick="restart()">Play again</button>
-    </div>
-
+  <div class="room-top">
+    <div class="difficulty">ADVANCED · LEVEL 01</div>
+    <div class="timer" id="timer">12:00</div>
   </div>
+
+  <div class="progress-bg">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <p id="stage">CHALLENGE 01 / 03</p>
+
+  <!-- PUZZLE 1 -->
+
+  <div class="puzzle active" id="p1">
+    <h2>The Pattern</h2>
+
+    <p class="description">
+      The previous owner of this room left behind
+      a strange mathematical sequence.
+      Find the missing number.
+    </p>
+
+    <div class="challenge">
+      <div class="big-code">2 · 6 · 12 · 20 · 30 · ?</div>
+      <p class="description">
+        Every number follows the same hidden rule.
+      </p>
+    </div>
+
+    <input id="a1" placeholder="Enter the missing number">
+
+    <button onclick="check(1)">SUBMIT ANSWER</button>
+    <button class="hint-btn" onclick="hint(1)">REQUEST HINT</button>
+  </div>
+
+  <!-- PUZZLE 2 -->
+
+  <div class="puzzle" id="p2">
+    <h2>The Secret Alphabet</h2>
+
+    <p class="description">
+      You discover an encrypted message.
+      The alphabet has been reversed.
+      A becomes Z, B becomes Y, C becomes X.
+    </p>
+
+    <div class="challenge">
+      <div class="big-code">XLWV</div>
+      <p class="description">
+        Decode the four-letter message.
+      </p>
+    </div>
+
+    <input id="a2" placeholder="Enter the decoded word">
+
+    <button onclick="check(2)">DECODE</button>
+    <button class="hint-btn" onclick="hint(2)">REQUEST HINT</button>
+  </div>
+
+  <!-- PUZZLE 3 -->
+
+  <div class="puzzle" id="p3">
+    <h2>The Final Safe</h2>
+
+    <p class="description">
+      A three-digit code protects the exit.
+      You have five clues.
+      Use every clue to find the correct code.
+    </p>
+
+    <div class="challenge" style="text-align:left">
+      <p>🔐 <b>682</b> — One digit is correct and in the right position.</p>
+      <p>🔐 <b>614</b> — One digit is correct but in the wrong position.</p>
+      <p>🔐 <b>206</b> — Two digits are correct but both in the wrong positions.</p>
+      <p>🔐 <b>738</b> — No digits are correct.</p>
+      <p>🔐 <b>780</b> — One digit is correct but in the wrong position.</p>
+    </div>
+
+    <input id="a3" placeholder="Enter the three-digit code" maxlength="3" inputmode="numeric">
+
+    <button onclick="check(3)">UNLOCK THE SAFE</button>
+    <button class="hint-btn" onclick="hint(3)">REQUEST HINT</button>
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <div class="success" id="success">
+    <h2>YOU ESCAPED!</h2>
+    <p>You solved all three challenges.</p>
+    <p id="finaltime"></p>
+    <p id="finalscore"></p>
+    <button onclick="restart()">PLAY AGAIN</button>
+  </div>
+
+  <div class="stats">
+    <div>
+      <span class="stat-number" id="solved">0</span>
+      <div class="stat-label">SOLVED</div>
+    </div>
+    <div>
+      <span class="stat-number" id="hints">0</span>
+      <div class="stat-label">HINTS USED</div>
+    </div>
+    <div>
+      <span class="stat-number">3</span>
+      <div class="stat-label">CHALLENGES</div>
+    </div>
+  </div>
+
+</section>
 </main>
 
 <footer>
-  ESCAPENET © 2026 · EVERY SECOND COUNTS
+  ESCAPENET © 2026<br><br>
+  THINK DIFFERENT. ESCAPE EVERYTHING.
 </footer>
 
 <script>
+
 let current = 1;
-let seconds = 900;
+let seconds = 720;
+let solved = 0;
+let hintsUsed = 0;
 let finished = false;
 
 const answers = {
-  1: "shadow",
-  2: "14",
-  3: "3244"
+  1: "42",
+  2: "code",
+  3: "042"
 };
 
 const hints = {
-  1: "It copies your movements.",
-  2: "Multiplication comes before addition.",
-  3: "Count the sides, wheels, legs and corners."
+  1: "Try multiplying two consecutive numbers: 1×2, 2×3, 3×4...",
+  2: "A is Z, B is Y. Work backwards through the alphabet.",
+  3: "Start with clue 738. Then use 682 to find the last digit."
 };
 
 function check(level) {
   if (finished || level !== current) return;
 
-  const answer = document
-    .getElementById("a" + level)
+  const answer = document.getElementById("a" + level)
     .value.trim().toLowerCase();
 
   if (answer === answers[level]) {
 
+    solved++;
+
+    document.getElementById("solved").textContent = solved;
     document.getElementById("feedback").textContent =
-      "Correct! Lock unlocked.";
+      "ACCESS GRANTED. Challenge solved.";
 
     if (level === 3) {
       finished = true;
 
-      document.getElementById("success").style.display = "block";
       document.getElementById("p3").style.display = "none";
-      document.getElementById("progress").textContent = "Completed!";
+      document.getElementById("success").style.display = "block";
+      document.getElementById("stage").textContent = "ALL CHALLENGES COMPLETED";
+
+      document.getElementById("finaltime").textContent =
+        "Time remaining: " + formatTime(seconds);
+
+      document.getElementById("finalscore").textContent =
+        "Final score: " + Math.max(0, seconds * 10 - hintsUsed * 500);
 
       return;
     }
 
-    document.getElementById("p" + level)
-      .classList.remove("active");
+    document.getElementById("p" + level).classList.remove("active");
 
     current++;
 
-    document.getElementById("p" + current)
-      .classList.add("active");
+    document.getElementById("p" + current).classList.add("active");
 
-    document.getElementById("progress").textContent =
-      "Puzzle " + current + " of 3";
+    document.getElementById("stage").textContent =
+      "CHALLENGE 0" + current + " / 03";
+
+    document.getElementById("progress").style.width =
+      (current / 3 * 100) + "%";
 
     document.getElementById("feedback").textContent = "";
 
   } else {
 
     document.getElementById("feedback").textContent =
-      "Incorrect. Try again!";
+      "ACCESS DENIED. Think carefully and try again.";
 
   }
 }
 
 function hint(level) {
-  document.getElementById("feedback").textContent =
-    hints[level];
+  if (finished || level !== current) return;
+
+  hintsUsed++;
+  document.getElementById("hints").textContent = hintsUsed;
+  document.getElementById("feedback").textContent = hints[level];
 }
 
-function restart() {
-  current = 1;
-  seconds = 900;
-  finished = false;
-
-  for (let i = 1; i <= 3; i++) {
-    document.getElementById("p" + i)
-      .classList.toggle("active", i === 1);
-
-    document.getElementById("p" + i).style.display = "";
-    document.getElementById("a" + i).value = "";
-  }
-
-  document.getElementById("success").style.display = "none";
-  document.getElementById("feedback").textContent = "";
-  document.getElementById("progress").textContent = "Puzzle 1 of 3";
-
-  updateTimer();
+function formatTime(s) {
+  return Math.floor(s / 60) + ":" +
+    String(s % 60).padStart(2, "0");
 }
 
 function updateTimer() {
-  const mins = Math.floor(seconds / 60);
-  const secs = seconds % 60;
-
-  document.getElementById("timer").textContent =
-    String(mins).padStart(2, "0") + ":" +
-    String(secs).padStart(2, "0");
+  document.getElementById("timer").textContent = formatTime(seconds);
 }
 
 setInterval(() => {
@@ -315,15 +476,17 @@ setInterval(() => {
   updateTimer();
 
   if (seconds === 0) {
-    document.getElementById("feedback").textContent =
-      "Time is up! Restart to try again.";
-
     finished = true;
+    document.getElementById("feedback").textContent =
+      "TIME EXPIRED. The room has locked.";
   }
 }, 1000);
 
-</script>
+function restart() {
+  location.reload();
+}
 
+</script>
 </body>
   </html>
-      
+  
